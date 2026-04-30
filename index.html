@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quotex Pro</title>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <meta name="viewport" content="width=device-width">
+    <style>
+        body { margin: 0; font-family: system-ui; background: #1a1a2e; color: white; }
+        .header { background: #16213e; padding: 30px; text-align: center; }
+        .title { font-size: 28px; color: #00ff88; margin-bottom: 15px; }
+        .balance { background: #00ff88; color: #000; padding: 15px 30px; border-radius: 30px; font-weight: bold; display: inline-block; }
+        .signal { background: rgba(255,255,255,0.1); margin: 20px; padding: 25px; border-radius: 20px; }
+        .direction { font-size: 24px; margin-bottom: 15px; }
+        .call { color: #00ff88; }
+        .put { color: #ff4757; }
+        .price { font-size: 32px; font-weight: bold; margin: 20px 0; }
+        .buttons { display: flex; gap: 15px; }
+        .btn { flex: 1; padding: 20px; border-radius: 15px; border: none; font-size: 18px; font-weight: bold; }
+        .call-btn { background: #00ff88; color: #000; }
+        .put-btn { background: #ff4757; color: white; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="title">⚡ Quotex Signals</h1>
+        <div class="balance" id="balance">$10,000</div>
+    </div>
+    <div id="signals"></div>
+
+    <script>
+        const socket = io();
+        const signalsDiv = document.getElementById('signals');
+        
+        socket.on('quotexSignal', (signal) => {
+            const div = document.createElement('div');
+            div.className = 'signal';
+            div.innerHTML = `
+                <div class="direction ${signal.direction.toLowerCase()}">
+                    ${signal.direction}
+                </div>
+                <div class="price">${signal.price}</div>
+                <div style="font-size:20px;margin:20px 0">
+                    ${signal.confidence * 100}% Precisão
+                </div>
+                <div class="buttons">
+                    <button class="btn call-btn" onclick="trade('call')">
+                        🟢 CALL
+                    </button>
+                    <button class="btn put-btn" onclick="trade('put')">
+                        🔴 PUT
+                    </button>
+                </div>
+            `;
+            signalsDiv.insertBefore(div, signalsDiv.firstChild);
+        });
+        
+        function trade(direction) {
+            window.open(`https://quotex.com/trade?direction=${direction}&amount=10&duration=60`);
+        }
+    </script>
+</body>
+</html>
