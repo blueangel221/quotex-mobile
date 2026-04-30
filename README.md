@@ -1,0 +1,2 @@
+# quotex-mobile
+finanças 
